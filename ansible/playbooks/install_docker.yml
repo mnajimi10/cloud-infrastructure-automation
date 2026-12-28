@@ -1,0 +1,7 @@
+---
+- name: Configure Docker on GCP VM
+  hosts: gcp
+  become: true
+
+  roles:
+    - docker

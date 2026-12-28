@@ -1,0 +1,6 @@
+---
+- name: Configure Nginx on GCP VM
+  hosts: gcp
+  become: true
+  roles:
+    - nginx
