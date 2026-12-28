@@ -1,0 +1,38 @@
+name: Ansible CI
+
+on:
+  push:
+    paths:
+      - "ansible/**"
+      - ".github/workflows/ansible-ci.yml"
+  pull_request:
+    paths:
+      - "ansible/**"
+      - ".github/workflows/ansible-ci.yml"
+
+jobs:
+  ansible:
+    name: Ansible Validation
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ansible
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible
+        run: pip install ansible
+
+      - name: Check Docker playbook syntax
+        run: ansible-playbook playbooks/install_docker.yml --syntax-check
+
+      - name: Check Nginx playbook syntax
+        run: ansible-playbook playbooks/install_nginx.yml --syntax-check
