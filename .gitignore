@@ -3,6 +3,7 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
+!terraform/environments/dev/dev.tfvars
 *.tfplan
 crash.log
 override.tf
