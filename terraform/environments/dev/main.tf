@@ -23,4 +23,7 @@ module "iam" {
 
   project_id  = var.project_id
   admin_email = var.admin_email
+
+  github_repository_id      = var.github_repository_id
+  terraform_service_account = var.terraform_service_account
 }

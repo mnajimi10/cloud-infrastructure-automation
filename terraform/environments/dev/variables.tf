@@ -25,3 +25,8 @@ variable "subnet_cidr" {
 variable "admin_email" {
   type = string
 }
+
+variable "github_repository_id" {
+  description = "GitHub repository numeric ID"
+  type        = string
+}
